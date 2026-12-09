@@ -32,7 +32,7 @@
       z-index: 10;
     }
     nav ul { list-style: none; display: flex; gap: 1.2rem; }
-    nav a { text-decoration: none; color: var(--text); font-weight: 500; }
+    nav a { text-decoration: none; color: var(--text); font-weight: 500; transition: color 0.2s; }
     nav a:hover { color: var(--primary); }
 
     .container { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.25rem; }
@@ -44,6 +44,7 @@
       border-left: 4px solid var(--primary);
     }
 
+    
     .hero {
       margin-top: 0;
       background: var(--card);
@@ -55,34 +56,40 @@
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
     }
     .avatar {
-      width: 110px;
-      height: 110px;
+      width: 115px;
+      height: 115px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid var(--primary);
+      flex-shrink: 0;
     }
+    .links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.85rem; }
     .btn {
       display: inline-block;
-      margin-top: 0.75rem;
       padding: 0.45rem 0.9rem;
       background: var(--primary);
       color: #fff;
       text-decoration: none;
       border-radius: 6px;
+      font-size: 0.9rem;
       transition: transform 0.2s ease, opacity 0.2s ease;
     }
+    .btn-outline { background: #eff6ff; color: var(--primary); }
     .btn:hover { transform: translateY(-2px); opacity: 0.92; }
 
+    
     .skills-wrap { display: flex; flex-wrap: wrap; gap: 0.75rem; }
     .skill-pill {
       background: var(--card);
       border: 1px solid #cbd5e1;
-      padding: 0.5rem 1rem;
+      padding: 0.55rem 1.05rem;
       border-radius: 999px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      font-weight: 500;
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
-    .skill-pill:hover { transform: scale(1.06); border-color: var(--primary); }
+    .skill-pill:hover { transform: scale(1.08); border-color: var(--primary); color: var(--primary); }
 
+  
     .timeline {
       border-left: 3px solid var(--primary);
       padding-left: 1.25rem;
@@ -98,6 +105,7 @@
     }
     .time { font-size: 0.85rem; color: var(--primary); font-weight: 700; }
 
+    /* 專案作品集 */
     .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -108,22 +116,26 @@
       padding: 1.25rem;
       border-radius: 10px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-      transition: transform 0.2s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .card:hover { transform: translateY(-4px); }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 10px 18px rgba(15, 23, 42, 0.1); }
     .role { font-size: 0.85rem; color: var(--primary); font-weight: 600; margin: 0.35rem 0; }
     .muted { color: var(--muted); font-size: 0.95rem; }
 
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.9rem; }
+
+  
     @media (max-width: 600px) {
       nav { flex-direction: column; gap: 0.6rem; }
       .hero { flex-direction: column; text-align: center; }
+      .links { justify-content: center; }
       .grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <nav>
-    <strong>Portfolio</strong>
+    <strong>盧柏劭 Portfolio</strong>
     <ul>
       <li><a href="#about">關於我</a></li>
       <li><a href="#skills">技能</a></li>
@@ -134,11 +146,14 @@
 
   <main class="container">
     <section id="about" class="hero">
-      <img src="https://placehold.co/120x120/1d4ed8/ffffff?text=Me" alt="個人照片" class="avatar">
+      <img src="https://placehold.co/120x120/1d4ed8/ffffff?text=Lu" alt="個人照片" class="avatar">
       <div>
         <h1>盧柏劭</h1>
         <p class="muted">輔仁大學醫學資訊與創新應用學士學位學程大一學生</p>
-        <a href="mailto:your-email@example.com" class="btn">寄信聯絡我</a>
+        <div class="links">
+          <a href="mailto:vincent961227@gmail.com" class="btn">Email 聯絡</a>
+          <a href="https://github.com/vincentLu96" target="_blank" class="btn btn-outline">GitHub</a>
+        </div>
       </div>
     </section>
 
@@ -157,18 +172,18 @@
       <div class="timeline">
         <div class="item">
           <div class="time">大一｜2026 - 現在</div>
-          <h3>醫學資訊與創新應用學系學生</h3>
+          <h3>輔仁大學 醫學資訊與創新應用學士學位學程</h3>
           <p class="muted">學習程式設計、資料分析與資訊安全實務。</p>
         </div>
         <div class="item">
           <div class="time">高中時期</div>
-          <h3>糾察隊</h3>
-          <p class="muted">學習溝通，增進自己的社交能力。</p>
+          <h3>華江高中 糾察隊</h3>
+          <p class="muted">學習和別人溝通，增進自己的社交能力。</p>
         </div>
         <div class="item">
           <div class="time">國中時期</div>
           <h3>英文小老師</h3>
-          <p class="muted">協助班務與跟老師之間的配合，培養解決問題能力。</p>
+          <p class="muted">協助班務、跟老師互相協調。</p>
         </div>
       </div>
     </section>
@@ -177,22 +192,26 @@
       <h2>專案作品集</h2>
       <div class="grid">
         <article class="card">
-          <h3>Java 物件導向練習專案</h3>
-          <div class="role">角色：獨立開發與測試</div>
-          <p class="muted">練習類別設計、陣列與流程控制，並以追蹤表驗證邏輯。</p>
+          <h3>個人簡歷網頁與版本控制</h3>
+          <div class="role">角色分工：獨立開發與部署</div>
+          <p class="muted">使用 HTML 與 CSS 建置五區塊個人簡歷與 RWD 版面，並透過 Git 分支、PR、還原與 A/B 測試部署至 GitHub Pages。</p>
         </article>
         <article class="card">
           <h3>網路封包與 Linux 實作</h3>
-          <div class="role">角色：實作與報告整理</div>
+          <div class="role">角色分工：實作與報告整理</div>
           <p class="muted">操作 Linux 指令並觀察 HTTP 封包與標頭運作。</p>
         </article>
         <article class="card">
           <h3>校園排水韌性簡報</h3>
-          <div class="role">角色：調查與簡報發表</div>
+          <div class="role">角色分工：調查與簡報發表</div>
           <p class="muted">分析校園積水成因並提出改善與簡報說明。</p>
         </article>
       </div>
     </section>
   </main>
+
+  <footer>
+    <p>© 2026 盧柏劭 | Personal Portfolio</p>
+  </footer>
 </body>
 </html>
