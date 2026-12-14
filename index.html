@@ -131,6 +131,15 @@
       .links { justify-content: center; }
       .grid { grid-template-columns: 1fr; }
     }
+    .card-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+}
+.card-link .card {
+  width: 100%;
+}
+
   </style>
 </head>
 <body>
@@ -189,25 +198,35 @@
     </section>
 
     <section id="projects">
-      <h2>專案作品集</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>個人簡歷網頁與版本控制</h3>
-          <div class="role">角色分工：獨立開發與部署</div>
-          <p class="muted">使用 HTML 與 CSS 建置五區塊個人簡歷與 RWD 版面，並透過 Git 分支、PR、還原與 A/B 測試部署至 GitHub Pages。</p>
-        </article>
-        <article class="card">
-          <h3>網路封包與 Linux 實作</h3>
-          <div class="role">角色分工：實作與報告整理</div>
-          <p class="muted">操作 Linux 指令並觀察 HTTP 封包與標頭運作。</p>
-        </article>
-        <article class="card">
-          <h3>校園排水韌性簡報</h3>
-          <div class="role">角色分工：調查與簡報發表</div>
-          <p class="muted">分析校園積水成因並提出改善與簡報說明。</p>
-        </article>
-      </div>
-    </section>
+  <h2>專案作品集</h2>
+  <div class="grid">
+    <a href="https://github.com/vincentLu96/my-portfolio
+" target="_blank" class="card-link">
+      <article class="card">
+        <h3>個人簡歷網頁與版本控制</h3>
+        <div class="role">角色分工：獨立開發與部署</div>
+        <p class="muted">使用 HTML 與 CSS 建置五區塊個人簡歷與 RWD 版面，並透過 Git 分支、PR、還原與 A/B 測試部署至 GitHub Pages。</p>
+      </article>
+    </a>
+
+    <a href="linux-report.pdf" target="_blank" class="card-link">
+      <article class="card">
+        <h3>網路封包與 Linux 實作</h3>
+        <div class="role">角色分工：實作與報告整理</div>
+        <p class="muted">操作 Linux 指令並觀察 HTTP 封包與標頭運作。</p>
+      </article>
+    </a>
+
+    <a href="這裡貼上你的排水韌性簡報連結" target="_blank" class="card-link">
+      <article class="card">
+        <h3>校園排水韌性簡報</h3>
+        <div class="role">角色分工：調查與簡報發表</div>
+        <p class="muted">分析校園積水成因並提出改善與簡報說明。</p>
+      </article>
+    </a>
+  </div>
+</section>
+
   </main>
 
   <footer>
